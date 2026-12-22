@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e9e8">
+<title>A little letter before sleep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff9ed;--paper:#fffdf6;--pink:#e99aaa;--rose:#bd7184;--ink:#493b3a;--muted:#9b8581;--sage:#a7ad8c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7e8e4;color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
+button,a{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen{min-height:100vh;display:none}
+.screen.active{display:flex}
+#cover{align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#fff8ef 0 10%,transparent 32%),linear-gradient(135deg,#f8e9e2,#f4d9d9 55%,#f8eee2)}
+#cover:before,#cover:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #d9a9a0;border-radius:50%;opacity:.25}
+#cover:before{left:-150px;top:-90px}#cover:after{right:-150px;bottom:-100px}
+.cover-inner{text-align:center;position:relative;z-index:1;width:min(100%,520px)}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#a77b79}
+.envelope-wrap{margin:42px auto 20px;width:210px;height:145px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 17px #9c6f6a33);transition:transform .3s}
+.envelope-wrap:hover{transform:translateY(-5px) rotate(-1deg)}
+.envelope{position:absolute;inset:15px 0 0;background:#e8d4b8;border:1px solid #cbb99f;border-radius:4px;overflow:hidden}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:-1px;width:0;height:0;border-style:solid}
+.envelope:before{left:0;border-width:70px 105px 0;border-color:#f0dfc8 transparent transparent}
+.envelope:after{right:0;border-width:70px 105px 0;border-color:#dfc9ac transparent transparent}
+.flap{position:absolute;top:15px;left:0;width:0;height:0;border-left:105px solid transparent;border-right:105px solid transparent;border-top:76px solid #f4e5ce;transform-origin:top;z-index:3;transition:transform .7s}
+.seal{position:absolute;z-index:4;left:50%;top:75px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:#d98fa0;color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 5px #7e4c4c33}
+.envelope-flower{position:absolute;z-index:2;left:50%;top:22px;transform:translateX(-50%);font-size:35px;color:#8d9a73}
+.tap{font-family:"Great Vibes",cursive;font-size:25px;color:#b77c86;margin-top:14px}
+.hint{font-size:12px;color:#9e8882;margin-top:5px}
+#bloom{position:fixed;inset:0;z-index:20;display:none;place-items:center;overflow:hidden;background:#f8e6df}
+#bloom.show{display:grid;animation:floralFade .35s ease both}
+#bloom:before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 50% 50%,#ffeef0 0%,#f7c7d1 48%,#e9a6b8 100%);animation:backgroundPulse 2.7s ease-in-out both}
+.bloom-title{position:relative;z-index:5;font-family:"Great Vibes",cursive;color:#fffaf5;text-align:center;font-size:clamp(38px,10vw,76px);line-height:1.05;padding:20px;text-shadow:0 3px 22px #a64f6e99;opacity:0;animation:titleIn 1s 1.15s forwards}
+.flower-burst{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);z-index:2;opacity:0;transform:translate(-50%,-50%) scale(.05) rotate(var(--turn));animation:flowerBurst var(--dur) cubic-bezier(.12,.75,.2,1) var(--delay) forwards;filter:drop-shadow(0 7px 9px #a6536c25)}
+.flower-burst .bpetal{position:absolute;left:50%;top:50%;width:34%;height:49%;transform-origin:50% 95%;border-radius:75% 75% 42% 42%;background:linear-gradient(150deg,var(--light),var(--dark));box-shadow:inset 0 2px 7px #fff8}
+.flower-burst .bcenter{position:absolute;left:50%;top:50%;width:20%;height:20%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b9,#d99a55 70%,#b76b54);box-shadow:0 1px 5px #9a5c5066}
+.flower-burst .bpetal:nth-child(1){transform:translate(-50%,-95%) rotate(0deg)}
+.flower-burst .bpetal:nth-child(2){transform:translate(-50%,-95%) rotate(45deg)}
+.flower-burst .bpetal:nth-child(3){transform:translate(-50%,-95%) rotate(90deg)}
+.flower-burst .bpetal:nth-child(4){transform:translate(-50%,-95%) rotate(135deg)}
+.flower-burst .bpetal:nth-child(5){transform:translate(-50%,-95%) rotate(180deg)}
+.flower-burst .bpetal:nth-child(6){transform:translate(-50%,-95%) rotate(225deg)}
+.flower-burst .bpetal:nth-child(7){transform:translate(-50%,-95%) rotate(270deg)}
+.flower-burst .bpetal:nth-child(8){transform:translate(-50%,-95%) rotate(315deg)}
+.flower-burst.rose .bpetal{border-radius:80% 45% 75% 45%;background:linear-gradient(145deg,#ffe5eb,#e982a4 72%,#bd587e)}
+.flower-burst.peony .bpetal{width:42%;height:45%;background:linear-gradient(145deg,#fff4ef,#ef9caf 75%,#d97998)}
+.flower-burst.ivory .bpetal{background:linear-gradient(145deg,#fffdf0,#f2d8cf 75%,#d7a6a4)}
+@keyframes flowerBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.04) rotate(var(--turn))}22%{opacity:1}78%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(calc(var(--turn) + 18deg))}}
+@keyframes backgroundPulse{0%{transform:scale(.7);filter:saturate(.8)}55%{transform:scale(1.12);filter:saturate(1.2)}100%{transform:scale(1.05);filter:saturate(1.05)}}
+@keyframes titleIn{to{opacity:1;transform:translateY(-5px)}}@keyframes floralFade{from{opacity:0}to{opacity:1}}
+#letter{display:none;background:linear-gradient(90deg,#f3dfd8 0 17%,#fff7e8 17% 83%,#f3dfd8 83%);padding:34px 16px;align-items:center;justify-content:center}
+#letter.active{display:flex}
+.page{width:min(100%,760px);min-height:650px;background:var(--paper);padding:clamp(24px,6vw,54px);box-shadow:0 15px 50px #795e5430;position:relative;overflow:hidden}
+.page:before{content:"";position:absolute;inset:13px;border:1px solid #eadbc8;pointer-events:none}
+.page-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:9px;letter-spacing:2px;color:#9c8a79;text-transform:uppercase}
+h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px;color:#4c4940}
+.subtitle{font:italic 15px "Playfair Display",serif;color:#a47b78}
+.cassette{width:min(100%,440px);margin:24px auto 28px;padding:17px 18px 20px;background:linear-gradient(145deg,#e4e0c7,#c9c9a9);border:1px solid #b4b394;border-radius:17px;box-shadow:inset 0 2px 8px #fff9,0 10px 18px #77734a25;transform:rotate(-1deg)}
+.cassette-label{background:#f7f0d9;border-radius:9px;padding:12px 12px 10px;border:1px solid #c9c4a6;text-align:center}
+.cassette-label strong{font:italic 17px "Playfair Display",serif}
+.reels{display:flex;align-items:center;justify-content:center;gap:14px;margin:13px auto 3px}
+.reel{width:58px;height:58px;border-radius:50%;border:5px solid #b2ad91;background:repeating-conic-gradient(#e9e3cd 0 12deg,#c5c0a7 12deg 24deg);display:grid;place-items:center}
+.reel:after{content:"";width:17px;height:17px;border-radius:50%;background:#797963;border:4px solid #eee8d2}
+.tape-window{width:78px;height:39px;border-radius:5px;background:#655c52;border:5px solid #b9b397}
+.cassette-bottom{display:flex;justify-content:space-around;margin:12px auto 0;max-width:210px}
+.screw{width:10px;height:10px;border-radius:50%;background:#77765e;border:2px solid #d7d2b7}
+.portrait-card{position:relative;z-index:1;width:min(100%,440px);margin:0 auto 27px;padding:10px;background:#f7e9df;border:1px solid #e8d5c9;box-shadow:0 8px 20px #8e75631c;display:flex;align-items:center;gap:14px;transform:rotate(.5deg)}
+.portrait-card img{display:block;width:112px;height:132px;object-fit:cover;object-position:center 35%;border:4px solid #fffaf1;box-shadow:0 2px 8px #77604b25}
+.portrait-caption{display:flex;flex-direction:column;gap:8px;padding:5px 8px}
+.portrait-caption span{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#aa8180}
+.portrait-caption strong{font:italic 17px/1.45 "Playfair Display",serif;font-weight:500;color:#65514d}
+.content-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;position:relative;z-index:1}
+.section-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a68b78;margin-bottom:10px}
+.track{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee5d7}
+.track-num{font:italic 13px "Playfair Display",serif;color:#a18d79}
+.track-info{flex:1;min-width:0}
+.track-info b{display:block;font:500 14px "Playfair Display",serif}
+.track-info small{font-size:10px;color:#a18f88}
+.play{border:1px solid #d6cbb9;background:#fffaf0;color:#66705b;border-radius:50%;width:31px;height:31px;cursor:pointer}
+.play:hover{background:#f6e1e3}
+.note{background:#f8edcf;padding:18px 17px;min-height:190px;transform:rotate(1deg);box-shadow:0 5px 12px #8e79501a}
+.note p{font:italic 15px/1.8 "Playfair Display",serif;margin:8px 0;color:#66564c}
+.sign{font:25px "Great Vibes",cursive;color:#b97888;text-align:right;margin-top:12px}
+.footer{position:relative;z-index:1;text-align:center;color:#aa958a;font-size:10px;margin-top:28px;letter-spacing:1px}
+.back{margin-top:20px;border:1px solid #d9c8b7;background:transparent;color:#907b70;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:11px}
+@media(max-width:620px){#bloom{min-height:100svh}.flower-burst{filter:drop-shadow(0 5px 7px #a6536c25)}
+ body{min-height:100svh}
+ #cover{min-height:100svh;padding:18px}
+ .cover-inner{width:100%;max-width:420px}
+ .envelope-wrap{transform:scale(.92);margin:34px auto 14px}
+ .envelope-wrap:hover{transform:scale(.92) translateY(-3px)}
+ #letter{padding:0;background:#f4e5de;align-items:stretch;min-height:100svh}
+ .page{width:100%;min-height:100svh;padding:27px 20px 30px;box-shadow:none}
+ .page:before{inset:8px}
+ .page-head{font-size:7px;letter-spacing:1.2px;gap:8px}
+ h1{font-size:clamp(34px,10vw,46px);margin:12px 0 9px}
+ .subtitle{font-size:13px;line-height:1.5}
+ .cassette{width:min(100%,360px);padding:13px 14px 15px;margin:19px auto 22px;border-radius:14px}
+ .cassette-label{padding:10px}
+ .cassette-label strong{font-size:15px}
+ .reels{gap:10px;margin:10px auto 2px}
+ .reel{width:48px;height:48px;border-width:4px}
+ .tape-window{width:65px;height:33px}
+ .portrait-card{width:min(100%,360px);margin:0 auto 23px;padding:8px;gap:11px}
+ .portrait-card img{width:92px;height:112px;object-position:center 35%}
+ .portrait-caption{padding:4px 5px;gap:6px}
+ .portrait-caption span{font-size:8px;letter-spacing:1.1px}
+ .portrait-caption strong{font-size:14px;line-height:1.4}
+ .content-grid{grid-template-columns:1fr;gap:20px}
+ .section-label{font-size:8px;margin-bottom:7px}
+ .track{padding:9px 0}
+ .track-info b{font-size:14px}
+ .track-info small{font-size:10px}
+ .play{width:34px;height:34px;flex:0 0 34px}
+ .note{min-height:unset;padding:17px 16px;transform:rotate(.3deg)}
+ .note p{font-size:14px;line-height:1.75}
+ .sign{font-size:24px}
+ .footer{margin-top:22px;font-size:8px;letter-spacing:.7px;line-height:1.6}
+ .back{margin-top:16px;padding:10px 17px}
+}
+@media(max-width:360px){
+ .page{padding:24px 15px 26px}
+ .page-head{font-size:6px}
+ .portrait-card img{width:82px;height:102px}
+ .portrait-caption strong{font-size:13px}
+ .cassette{padding:11px}
+}
+</style>
+</head>
+<body>
+<section id="cover" class="screen active">
+ <div class="cover-inner">
+  <div class="eyebrow">a little something for you</div>
+  <div class="envelope-wrap" role="button" tabindex="0" aria-label="Buka surat" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){openLetter()}">
+   <div class="envelope"></div><div class="flap" id="flap"></div>
+   <div class="envelope-flower">✿</div><div class="seal">♥</div>
+  </div>
+  <div class="tap">Tap to open</div>
+  <div class="hint">sebuah surat kecil</div>
+ </div>
+</section>
+<div id="bloom"><div class="bloom-title">for a softer night...</div></div>
+<section id="letter" class="screen">
+ <main class="page">
+  <div class="page-head"><span>for someone lovely</span><span>open when the night gets quiet</span></div>
+  <h1>Songs for you</h1>
+  <div class="subtitle">a tiny playlist, wrapped in a little reminder.</div>
+  <div class="cassette">
+   <div class="cassette-label"><strong>songs for a quiet night</strong><div class="reels"><div class="reel"></div><div class="tape-window"></div><div class="reel"></div></div></div>
+   <div class="cassette-bottom"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i></div>
+  </div>
+  <div class="portrait-card">
+   <img src="ocha.jpg" alt="Foto Ocha">
+   <div class="portrait-caption"><span>just a little reminder</span><strong>someone worth wishing a good night to.</strong></div>
+  </div>
+  <div class="content-grid">
+   <div>
+    <div class="section-label">side a · songs for you</div>
+    <div id="tracks"></div>
+    <div style="font-size:10px;color:#a18f88;margin-top:9px">Tekan play untuk memutar lagu langsung di sini.</div>
+   </div>
+   <aside class="note">
+    <div class="section-label">a little liner note</div>
+    <p>Haii Marsha Almeyda Rosaline (Ocha).</p>
+    <p>Hari sudah cukup malam. Jangan biarkan malam mencuri waktu istirahatmu terlalu lama.</p>
+    <p>Jaga kesehatan kamu yea? kamu soalnya sering tidur larut.</p>
+    <p>Semoga tidurmu tenang, mimpimu baik, dan besok datang dengan lebih banyak alasan untuk tersenyum.</p>
+    <p>So, please get some rest. Jangan begadang, ya? :)</p>
+    <div class="sign">with care, always.</div>
+   </aside>
+  </div>
+  <div class="footer">LET THE NIGHT BE KIND TO YOU · SLEEP WELL</div>
+  <div style="text-align:center"><button class="back" onclick="backToCover()">← read it again</button></div>
+ </main>
+</section>
+<script>
+const songs=[
+ {title:"Superpowers",artist:"Daniel Caesar",file:"superpowers.mp3"},
+ {title:"Always",artist:"Daniel Caesar",file:"always.mp3"},
+ {title:"Perfect",artist:"Ed Sheeran",file:"perfect.mp3"}
+];
+const tracks=document.getElementById('tracks');
+songs.forEach((s,i)=>{
+ const row=document.createElement('div');
+ row.className='track';
+ row.innerHTML=`<span class="track-num">0${i+1}</span>
+ <div class="track-info"><b>${s.title}</b><small>${s.artist}</small></div>
+ <div class="audio-control"><audio controls preload="none">
+ <source src="${s.file}" type="audio/mpeg">
+ Browser kamu tidak mendukung pemutar audio.
+ </audio></div>`;
+ tracks.appendChild(row);
+});
+
+function openLetter(){
+ document.getElementById('flap').style.transform='rotateX(180deg)';
+ setTimeout(()=>{
+  const bloom=document.getElementById('bloom');
+  bloom.classList.add('show');
+  bloom.innerHTML='<div class="bloom-title">a little garden, just for you</div>';
+  const palette=['rose','peony','ivory',''];
+  const placements=[
+   [8,12,190,-18,0],[29,8,145,12,.12],[54,13,210,-8,.22],[83,10,175,18,.08],[103,24,155,-14,.3],
+   [2,49,190,15,.2],[19,39,165,-10,.38],[43,48,225,12,.1],[67,39,180,-16,.28],[91,48,220,8,.18],
+   [8,83,210,10,.32],[31,91,175,-14,.16],[56,84,220,16,.04],[80,91,190,-8,.25],[101,78,180,12,.12],
+   [25,64,120,22,.45],[74,63,135,-20,.5],[50,3,120,8,.55],[50,98,150,-12,.4]
+  ];
+  placements.forEach((v,i)=>{
+   const f=document.createElement('div');
+   f.className='flower-burst '+palette[i%palette.length];
+   f.style.setProperty('--x',v[0]+'%');
+   f.style.setProperty('--y',v[1]+'%');
+   f.style.setProperty('--size',v[2]+'px');
+   f.style.setProperty('--turn',v[3]+'deg');
+   f.style.setProperty('--delay',v[4]+'s');
+   f.style.setProperty('--dur','1.65s');
+   for(let j=0;j<8;j++){
+    const petal=document.createElement('i');
+    petal.className='bpetal';
+    f.appendChild(petal);
+   }
+   const center=document.createElement('i');
+   center.className='bcenter';
+   f.appendChild(center);
+   bloom.appendChild(f);
+  });
+  setTimeout(()=>{
+   bloom.classList.remove('show');
+   bloom.innerHTML='<div class="bloom-title">a little garden, just for you</div>';
+   document.getElementById('cover').classList.remove('active');
+   document.getElementById('letter').classList.add('active');
+   window.scrollTo(0,0);
+  },3400);
+ },450);
+}
+function backToCover(){
+ document.getElementById('letter').classList.remove('active');
+ document.getElementById('cover').classList.add('active');
+ document.getElementById('flap').style.transform='';
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
