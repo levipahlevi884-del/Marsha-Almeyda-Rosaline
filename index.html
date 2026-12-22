@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#fff9ed;--paper:#fffdf6;--pink:#e99aaa;--rose:#bd7184;--ink:#493b3a;--muted:#9b8581;--sage:#a7ad8c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#f7e8e4;color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:#f7e8e4;color:var(--ink);font-family:"DM Sans",sans-serif;min-height:100vh;overflow-x:hidden}
 button,a{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.screen{min-height:100vh;display:none}
+.screen{min-height:100vh;display:none;max-width:100%;overflow-x:hidden}
 .screen.active{display:flex}
 #cover{align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#fff8ef 0 10%,transparent 32%),linear-gradient(135deg,#f8e9e2,#f4d9d9 55%,#f8eee2)}
 #cover:before,#cover:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #d9a9a0;border-radius:50%;opacity:.25}
@@ -53,14 +53,14 @@ button,a{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-col
 @keyframes flowerBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.04) rotate(var(--turn))}22%{opacity:1}78%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(calc(var(--turn) + 18deg))}}
 @keyframes backgroundPulse{0%{transform:scale(.7);filter:saturate(.8)}55%{transform:scale(1.12);filter:saturate(1.2)}100%{transform:scale(1.05);filter:saturate(1.05)}}
 @keyframes titleIn{to{opacity:1;transform:translateY(-5px)}}@keyframes floralFade{from{opacity:0}to{opacity:1}}
-#letter{display:none;background:linear-gradient(90deg,#f3dfd8 0 17%,#fff7e8 17% 83%,#f3dfd8 83%);padding:34px 16px;align-items:center;justify-content:center}
+#letter{display:none;background:linear-gradient(90deg,#f3dfd8 0 17%,#fff7e8 17% 83%,#f3dfd8 83%);padding:34px 16px;align-items:center;justify-content:center;width:100%;max-width:100%;overflow-x:hidden}
 #letter.active{display:flex}
-.page{width:min(100%,760px);min-height:650px;background:var(--paper);padding:clamp(24px,6vw,54px);box-shadow:0 15px 50px #795e5430;position:relative;overflow:hidden}
+.page{width:min(100%,760px);min-width:0;min-height:650px;background:var(--paper);padding:clamp(24px,6vw,54px);box-shadow:0 15px 50px #795e5430;position:relative;overflow:hidden}
 .page:before{content:"";position:absolute;inset:13px;border:1px solid #eadbc8;pointer-events:none}
 .page-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:9px;letter-spacing:2px;color:#9c8a79;text-transform:uppercase}
 h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px;color:#4c4940}
 .subtitle{font:italic 15px "Playfair Display",serif;color:#a47b78}
-.cassette{width:min(100%,440px);margin:24px auto 28px;padding:17px 18px 20px;background:linear-gradient(145deg,#e4e0c7,#c9c9a9);border:1px solid #b4b394;border-radius:17px;box-shadow:inset 0 2px 8px #fff9,0 10px 18px #77734a25;transform:rotate(-1deg)}
+.cassette{width:min(100%,440px);max-width:100%;margin:24px auto 28px;padding:17px 18px 20px;background:linear-gradient(145deg,#e4e0c7,#c9c9a9);border:1px solid #b4b394;border-radius:17px;box-shadow:inset 0 2px 8px #fff9,0 10px 18px #77734a25;transform:rotate(-1deg)}
 .cassette-label{background:#f7f0d9;border-radius:9px;padding:12px 12px 10px;border:1px solid #c9c4a6;text-align:center}
 .cassette-label strong{font:italic 17px "Playfair Display",serif}
 .reels{display:flex;align-items:center;justify-content:center;gap:14px;margin:13px auto 3px}
@@ -69,33 +69,36 @@ h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px
 .tape-window{width:78px;height:39px;border-radius:5px;background:#655c52;border:5px solid #b9b397}
 .cassette-bottom{display:flex;justify-content:space-around;margin:12px auto 0;max-width:210px}
 .screw{width:10px;height:10px;border-radius:50%;background:#77765e;border:2px solid #d7d2b7}
-.portrait-card{position:relative;z-index:1;width:min(100%,440px);margin:0 auto 27px;padding:10px;background:#f7e9df;border:1px solid #e8d5c9;box-shadow:0 8px 20px #8e75631c;display:flex;align-items:center;gap:14px;transform:rotate(.5deg)}
-.portrait-card img{display:block;width:112px;height:132px;object-fit:cover;object-position:center 35%;border:4px solid #fffaf1;box-shadow:0 2px 8px #77604b25}
-.portrait-caption{display:flex;flex-direction:column;gap:8px;padding:5px 8px}
+.portrait-card{position:relative;z-index:1;width:min(100%,440px);max-width:100%;min-width:0;margin:0 auto 27px;padding:10px;background:#f7e9df;border:1px solid #e8d5c9;box-shadow:0 8px 20px #8e75631c;display:flex;align-items:center;gap:14px;transform:rotate(.5deg)}
+.portrait-card img{display:block;width:112px;height:132px;flex:0 0 112px;object-fit:cover;object-position:center 35%;border:4px solid #fffaf1;box-shadow:0 2px 8px #77604b25}
+.portrait-caption{display:flex;flex-direction:column;gap:8px;padding:5px 8px;min-width:0}
 .portrait-caption span{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#aa8180}
-.portrait-caption strong{font:italic 17px/1.45 "Playfair Display",serif;font-weight:500;color:#65514d}
-.content-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;position:relative;z-index:1}
+.portrait-caption strong{font:italic 17px/1.45 "Playfair Display",serif;font-weight:500;color:#65514d;overflow-wrap:anywhere}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;position:relative;z-index:1;min-width:0}
+.content-grid>div,.content-grid>aside{min-width:0;max-width:100%}
 .section-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#a68b78;margin-bottom:10px}
-.track{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee5d7}
-.track-num{font:italic 13px "Playfair Display",serif;color:#a18d79}
+.track{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee5d7;flex-wrap:wrap;min-width:0}
+.track-num{font:italic 13px "Playfair Display",serif;color:#a18d79;flex:0 0 auto}
 .track-info{flex:1;min-width:0}
-.track-info b{display:block;font:500 14px "Playfair Display",serif}
+.track-info b{display:block;font:500 14px "Playfair Display",serif;overflow-wrap:anywhere}
 .track-info small{font-size:10px;color:#a18f88}
-.play{border:1px solid #d6cbb9;background:#fffaf0;color:#66705b;border-radius:50%;width:31px;height:31px;cursor:pointer}
-.play:hover{background:#f6e1e3}
-.note{background:#f8edcf;padding:18px 17px;min-height:190px;transform:rotate(1deg);box-shadow:0 5px 12px #8e79501a}
-.note p{font:italic 15px/1.8 "Playfair Display",serif;margin:8px 0;color:#66564c}
-.sign{font:25px "Great Vibes",cursive;color:#b97888;text-align:right;margin-top:12px}
+.audio-control{width:100%;min-width:0;max-width:100%;padding:0 0 2px 30px}
+.track audio{display:block;width:100%;max-width:100%;min-width:0;height:36px;accent-color:#bd7184}
+.track audio::-webkit-media-controls-panel{background:#f8eee2}
+.note{width:100%;min-width:0;max-width:100%;background:#f8edcf;padding:18px 17px;min-height:190px;transform:rotate(.5deg);box-shadow:0 5px 12px #8e79501a;overflow-wrap:anywhere;word-break:normal}
+.note p{font:italic 15px/1.8 "Playfair Display",serif;margin:8px 0;color:#66564c;overflow-wrap:anywhere}
+.sign{font:25px "Great Vibes",cursive;color:#b97888;text-align:right;margin-top:12px;overflow-wrap:anywhere}
 .footer{position:relative;z-index:1;text-align:center;color:#aa958a;font-size:10px;margin-top:28px;letter-spacing:1px}
 .back{margin-top:20px;border:1px solid #d9c8b7;background:transparent;color:#907b70;padding:9px 15px;border-radius:30px;cursor:pointer;font-size:11px}
-@media(max-width:620px){#bloom{min-height:100svh}.flower-burst{filter:drop-shadow(0 5px 7px #a6536c25)}
+@media(max-width:620px){
+ #bloom{min-height:100svh}.flower-burst{filter:drop-shadow(0 5px 7px #a6536c25)}
  body{min-height:100svh}
  #cover{min-height:100svh;padding:18px}
  .cover-inner{width:100%;max-width:420px}
  .envelope-wrap{transform:scale(.92);margin:34px auto 14px}
  .envelope-wrap:hover{transform:scale(.92) translateY(-3px)}
  #letter{padding:0;background:#f4e5de;align-items:stretch;min-height:100svh}
- .page{width:100%;min-height:100svh;padding:27px 20px 30px;box-shadow:none}
+ .page{width:100%;max-width:100%;min-height:100svh;padding:27px 20px 30px;box-shadow:none}
  .page:before{inset:8px}
  .page-head{font-size:7px;letter-spacing:1.2px;gap:8px}
  h1{font-size:clamp(34px,10vw,46px);margin:12px 0 9px}
@@ -107,17 +110,18 @@ h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px
  .reel{width:48px;height:48px;border-width:4px}
  .tape-window{width:65px;height:33px}
  .portrait-card{width:min(100%,360px);margin:0 auto 23px;padding:8px;gap:11px}
- .portrait-card img{width:92px;height:112px;object-position:center 35%}
+ .portrait-card img{width:92px;height:112px;flex-basis:92px;object-position:center 35%}
  .portrait-caption{padding:4px 5px;gap:6px}
  .portrait-caption span{font-size:8px;letter-spacing:1.1px}
  .portrait-caption strong{font-size:14px;line-height:1.4}
- .content-grid{grid-template-columns:1fr;gap:20px}
+ .content-grid{grid-template-columns:minmax(0,1fr);gap:20px}
  .section-label{font-size:8px;margin-bottom:7px}
  .track{padding:9px 0}
  .track-info b{font-size:14px}
  .track-info small{font-size:10px}
- .play{width:34px;height:34px;flex:0 0 34px}
- .note{min-height:unset;padding:17px 16px;transform:rotate(.3deg)}
+ .audio-control{padding-left:30px}
+ .track audio{width:100%;max-width:100%}
+ .note{min-height:unset;padding:17px 16px;transform:rotate(.2deg)}
  .note p{font-size:14px;line-height:1.75}
  .sign{font-size:24px}
  .footer{margin-top:22px;font-size:8px;letter-spacing:.7px;line-height:1.6}
@@ -126,7 +130,7 @@ h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px
 @media(max-width:360px){
  .page{padding:24px 15px 26px}
  .page-head{font-size:6px}
- .portrait-card img{width:82px;height:102px}
+ .portrait-card img{width:82px;height:102px;flex-basis:82px}
  .portrait-caption strong{font-size:13px}
  .cassette{padding:11px}
 }
@@ -147,11 +151,11 @@ h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px
 <div id="bloom"><div class="bloom-title">for a softer night...</div></div>
 <section id="letter" class="screen">
  <main class="page">
-  <div class="page-head"><span>for someone lovely</span><span>open when the night gets quiet</span></div>
+  <div class="page-head"><span>for Marsha almeyda Rosaline</span><span>open when the night gets quiet</span></div>
   <h1>Songs for you</h1>
   <div class="subtitle">a tiny playlist, wrapped in a little reminder.</div>
   <div class="cassette">
-   <div class="cassette-label"><strong>songs for a quiet night</strong><div class="reels"><div class="reel"></div><div class="tape-window"></div><div class="reel"></div></div></div>
+   <div class="cassette-label"><strong>songs for a gorgeous girl (Ocha) </strong><div class="reels"><div class="reel"></div><div class="tape-window"></div><div class="reel"></div></div></div>
    <div class="cassette-bottom"><i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i></div>
   </div>
   <div class="portrait-card">
@@ -168,13 +172,13 @@ h1{font:600 clamp(34px,7vw,54px)/1.1 "Playfair Display",serif;margin:10px 0 22px
     <div class="section-label">a little liner note</div>
     <p>Haii Marsha Almeyda Rosaline (Ocha).</p>
     <p>Hari sudah cukup malam. Jangan biarkan malam mencuri waktu istirahatmu terlalu lama.</p>
-    <p>Jaga kesehatan kamu yea? kamu soalnya sering tidur larut.</p>
+    <p>Jaga kesehatan kamu yea? kamu soalnya sering tidur larut :3.</p>
     <p>Semoga tidurmu tenang, mimpimu baik, dan besok datang dengan lebih banyak alasan untuk tersenyum.</p>
-    <p>So, please get some rest. Jangan begadang, ya? :)</p>
-    <div class="sign">with care, always.</div>
+    <p>So, please get some rest. Jangan begadang, ya? :) goodnight Ochaaline</p>
+    <div class="sign">with care, always -Levi.</div>
    </aside>
   </div>
-  <div class="footer">LET THE NIGHT BE KIND TO YOU · SLEEP WELL</div>
+  <div class="footer">SLEEP WELL</div>
   <div style="text-align:center"><button class="back" onclick="backToCover()">← read it again</button></div>
  </main>
 </section>
@@ -184,25 +188,24 @@ const songs=[
  {title:"Always",artist:"Daniel Caesar",file:"always.mp3"},
  {title:"Perfect",artist:"Ed Sheeran",file:"perfect.mp3"}
 ];
-const tracks=document.getElementById('tracks');
-songs.forEach((s,i)=>{
+const tracksContainer=document.getElementById('tracks');
+songs.forEach((song,index)=>{
  const row=document.createElement('div');
  row.className='track';
- row.innerHTML=`<span class="track-num">0${i+1}</span>
- <div class="track-info"><b>${s.title}</b><small>${s.artist}</small></div>
+ row.innerHTML=`<span class="track-num">0${index+1}</span>
+ <div class="track-info"><b>${song.title}</b><small>${song.artist}</small></div>
  <div class="audio-control"><audio controls preload="none">
- <source src="${s.file}" type="audio/mpeg">
- Browser kamu tidak mendukung pemutar audio.
- </audio></div>`;
- tracks.appendChild(row);
+ <source src="${song.file}" type="audio/mpeg">
+ Browser kamu tidak mendukung pemutar audio.</audio></div>`;
+ tracksContainer.appendChild(row);
 });
-
 function openLetter(){
- document.getElementById('flap').style.transform='rotateX(180deg)';
+ const flap=document.getElementById('flap');
+ flap.style.transform='rotateX(180deg)';
  setTimeout(()=>{
   const bloom=document.getElementById('bloom');
   bloom.classList.add('show');
-  bloom.innerHTML='<div class="bloom-title">a little garden, just for you</div>';
+  bloom.innerHTML='<div class="bloom-title">for you 😸</div>';
   const palette=['rose','peony','ivory',''];
   const placements=[
    [8,12,190,-18,0],[29,8,145,12,.12],[54,13,210,-8,.22],[83,10,175,18,.08],[103,24,155,-14,.3],
@@ -211,23 +214,23 @@ function openLetter(){
    [25,64,120,22,.45],[74,63,135,-20,.5],[50,3,120,8,.55],[50,98,150,-12,.4]
   ];
   placements.forEach((v,i)=>{
-   const f=document.createElement('div');
-   f.className='flower-burst '+palette[i%palette.length];
-   f.style.setProperty('--x',v[0]+'%');
-   f.style.setProperty('--y',v[1]+'%');
-   f.style.setProperty('--size',v[2]+'px');
-   f.style.setProperty('--turn',v[3]+'deg');
-   f.style.setProperty('--delay',v[4]+'s');
-   f.style.setProperty('--dur','1.65s');
+   const flower=document.createElement('div');
+   flower.className='flower-burst '+palette[i%palette.length];
+   flower.style.setProperty('--x',v[0]+'%');
+   flower.style.setProperty('--y',v[1]+'%');
+   flower.style.setProperty('--size',v[2]+'px');
+   flower.style.setProperty('--turn',v[3]+'deg');
+   flower.style.setProperty('--delay',v[4]+'s');
+   flower.style.setProperty('--dur','1.65s');
    for(let j=0;j<8;j++){
     const petal=document.createElement('i');
     petal.className='bpetal';
-    f.appendChild(petal);
+    flower.appendChild(petal);
    }
    const center=document.createElement('i');
    center.className='bcenter';
-   f.appendChild(center);
-   bloom.appendChild(f);
+   flower.appendChild(center);
+   bloom.appendChild(flower);
   });
   setTimeout(()=>{
    bloom.classList.remove('show');
